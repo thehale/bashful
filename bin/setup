@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Joseph Hale
+# SPDX-License-Identifier: MPL-2.0
+
+set -euo pipefail
+
+case "$(uname -s)" in
+MINGW* | MSYS* | CYGWIN*)
+	source bin/windows/env
+	command -v mise &>/dev/null || source bin/windows/install-mise
+	;;
+*)
+	command -v mise &>/dev/null || source bin/unix/install-mise
+	;;
+esac
+
+mise trust
+mise install
+
+bin/prepare/add-git-hooks
+bin/prepare/link-agent-config

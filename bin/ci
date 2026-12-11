@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Joseph Hale
+# SPDX-License-Identifier: MPL-2.0
+
+# Usage: bin/ci [--fix] [--verbose] [--skips-are-failures]
+
+set -euo pipefail
+
+# shellcheck source=bin/lib/tools
+source "$(dirname "${BASH_SOURCE[0]}")/lib/tools"
+
+[[ -n "${PREFLIGHT_RUN:-}" ]] || exec preflight run "$0" "$@"
+
+group "Bash" <<'BASH'
+	check "Shebang" "filelike bash | bin/check/shebang '#!/usr/bin/env bash'" \
+	          --fix "filelike bash | bin/check/shebang --fix '#!/usr/bin/env bash'"
+	check "Lint" "filelike bash | xargs shellcheck --external-sources"
+	check "Format" "filelike bash | xargs shfmt --diff" \
+	         --fix "filelike bash | xargs shfmt --write"
+	check "Order" "filelike bash | bashorder check" \
+	        --fix "filelike bash | bashorder check --fix"
+	check "Portability" "filelike bash bats | bin/check/portable"
+	check "Test" "bin/check/bats"
+BASH
+
+check "Actions: Lint" "actionlint"
+check "Actions: Audit" "zizmor --quiet .github"
+check "YAML: Format" "bin/check/yamlformat" \
+	--fix "bin/check/yamlformat --fix"
+check "Markdown: Lint" "bin/check/markdownlint" \
+	--fix "bin/check/markdownlint --fix"
+check "License" "bin/check/copyright" \
+	--fix "bin/check/copyright --fix"
+check "Secrets" "bin/check/secrets"
+check "Dependencies" "osv-scanner scan source --recursive --allow-no-lockfiles ."
+
+group "Go" <<'GO'
+	check "Format" "bin/check/goformat" \
+	         --fix "bin/check/goformat --fix"
+	check "Vet" "go vet ./..."
+	check "Diagnostics" "bin/check/godiagnostics"
+	check "Lint" "golangci-lint run" \
+	       --fix "golangci-lint run --fix"
+	check "Test" "go test -race -cover ./..."
+	check "Build" "goreleaser build --snapshot --clean"
+GO
+
+# check "Category: Action" "bin/check/your-script" \
+#	--fix "bin/check/your-script --fix"
