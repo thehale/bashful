@@ -46,7 +46,7 @@ func addFlags(root *cobra.Command) {
 
 func addCommands(root *cobra.Command) {
 	root.AddGroup(&cobra.Group{ID: checks, Title: "Checks:"}, &cobra.Group{ID: commands, Title: "Commands:"})
-	root.AddCommand(shebangCommand(), versionCommand())
+	root.AddCommand(portableCommand(), shebangCommand(), versionCommand())
 	addCompletion(root)
 	root.SetHelpCommand(helpCommand())
 	root.InitDefaultHelpCmd()

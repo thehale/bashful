@@ -20,7 +20,8 @@ setup() {
 	[ "$status" -eq 0 ]
 	[ "$stderr" = '' ]
 	[[ "$output" == *"Usage: bashful <check> [<flag>...] [<path>...]"* ]]
-	[[ "$output" == *"  shebang  Find files whose shebang"* ]]
+	[[ "$output" == *"  portable  Find spellings"* ]]
+	[[ "$output" == *"  shebang   Find files whose shebang"* ]]
 }
 
 @test "-h, help and no check at all print the same usage as --help" {
@@ -53,7 +54,7 @@ setup() {
 	run --separate-stderr bashful spelling
 
 	[ "$status" -eq 2 ]
-	[ "$stderr" = "$(printf "bashful: no check named 'spelling'; the checks are shebang\nRun 'bashful --help' for usage.")" ]
+	[ "$stderr" = "$(printf "bashful: no check named 'spelling'; the checks are portable shebang\nRun 'bashful --help' for usage.")" ]
 }
 
 @test "exits 2 when help is given two checks" {

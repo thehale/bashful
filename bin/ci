@@ -21,7 +21,7 @@ group "Bash" <<'BASH'
 	         --fix "filelike bash | xargs shfmt --write"
 	check "Order" "filelike bash | bashorder check" \
 	        --fix "filelike bash | bashorder check --fix"
-	check "Portability" "filelike bash bats | bin/check/portable"
+	check "Portability" "filelike bash bats | bashful portable"
 	check "Test" "bin/check/bats"
 BASH
 

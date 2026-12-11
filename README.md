@@ -21,6 +21,14 @@ Simple tools for better bash
 Name the files to check.
 `bashful help <check>` prints its flags, examples and exit codes.
 
+### portable
+
+Finds spellings that do not run on macOS or in Git Bash.
+
+```bash
+bashful portable script.sh
+```
+
 ### shebang
 
 Checks that each file's shebang is the one you expect. Auto`--fix`able.
