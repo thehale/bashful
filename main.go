@@ -3,12 +3,24 @@
 
 package main
 
-import "fmt"
+import (
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/thehale/bashful/internal/cli"
+	"github.com/thehale/bashful/internal/rewrite"
+)
 
 func main() {
-	fmt.Println(greeting("World"))
+	signals := make(chan os.Signal, 1)
+	signal.Notify(signals, os.Interrupt, syscall.SIGTERM)
+	go exitOn(signals)
+	os.Exit(cli.Run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
 
-func greeting(name string) string {
-	return fmt.Sprintf("Hello, %s!", name)
+func exitOn(signals chan os.Signal) {
+	received := <-signals
+	rewrite.Abandon()
+	os.Exit(128 + int(received.(syscall.Signal)))
 }

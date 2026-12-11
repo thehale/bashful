@@ -5,9 +5,9 @@ SPDX-License-Identifier: MPL-2.0
 
 <div align="center">
 
-# Bashful
+# bashful
 
-tagline...
+Simple tools for better bash
 
 <!-- BADGES -->
 [![License: MPL-2.0](https://badgen.net/github/license/thehale/bashful)](https://github.com/thehale/bashful/blob/main/LICENSE)
@@ -16,19 +16,38 @@ tagline...
 [![Follow Joseph Hale on LinkedIn](https://jhale.dev/badges/follow.svg)](https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=thehale)
 </div>
 
-## Quickstart
+## Usage
+
+Name the files to check.
+`bashful help <check>` prints its flags, examples and exit codes.
+
+### shebang
+
+Checks that each file's shebang is the one you expect. Auto`--fix`able.
 
 ```bash
-go install github.com/thehale/bashful@latest
+bashful shebang --expect '#!/bin/sh' script.sh
 ```
 
-## Development
+## Installation
 
 ```bash
-bin/setup  # Install the tools
-bin/ci     # Run the checks
+mise use github:thehale/bashful
+```
+
+or `go install github.com/thehale/bashful@latest`. bashful is one binary
+for Linux, macOS and Windows, and writes only the files `--fix` rewrites.
+
+## Contributing
+
+```bash
+bin/setup     # Install the tools
+bin/ci        # Run the checks
 bin/ci --fix  # Fix what can be fixed automatically
 ```
+
+bin/ci builds bashful from the checkout into `build/` and checks its own
+scripts with it. The bats suite in `.tests` specifies the command line.
 
 ## License
 

@@ -7,6 +7,7 @@ mise.*.local.toml
 .mise.*.local.toml
 
 /dist/
+/build/
 
 # Go.gitignore from github/gitignore at 5e329a286aeb62cf9f7ffa6cf8721c4c3caae5b4
 # https://github.com/github/gitignore/blob/5e329a286aeb62cf9f7ffa6cf8721c4c3caae5b4/Go.gitignore
