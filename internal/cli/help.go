@@ -4,6 +4,7 @@
 package cli
 
 import (
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -145,7 +146,7 @@ func checkExitCodes(cmd *cobra.Command) []exitCode {
 		{0, "it finds nothing" + whenFixing(cmd, ", or --fix fixes everything it finds")},
 		{exitFound, "it finds something" + whenFixing(cmd, ", or --fix cannot write a file")},
 		{exitUsage, "the command line is wrong, or it would read paths from a terminal"},
-		{exitPrecondition, "it cannot read a file"},
+		{exitPrecondition, cmp.Or(cmd.Annotations[precondition], "it cannot read a file")},
 	}
 }
 

@@ -11,20 +11,21 @@ import (
 )
 
 const (
-	checks   = "checks"
-	commands = "commands"
-	helpOf   = "help"
-	parent   = "parent"
-	off      = false
+	checks       = "checks"
+	commands     = "commands"
+	helpOf       = "help"
+	parent       = "parent"
+	precondition = "precondition"
+	off          = false
 )
 
 func rootCommand() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "bashful <check> [<flag>...] [<path>...]",
 		Short: "Simple tools for better bash.",
-		Example: `bashful shebang script.sh
+		Example: `bashful order script.sh
 bashful shebang --fix *.sh
-bashful help shebang`,
+bashful help order`,
 		Args:          cobra.ArbitraryArgs,
 		SilenceErrors: true,
 		SilenceUsage:  true,
@@ -42,11 +43,12 @@ func addFlags(root *cobra.Command) {
 	root.Flags().Bool("version", off, "print the version")
 	root.PersistentFlags().BoolP("help", "h", off, "print this help")
 	root.PersistentFlags().Bool("json", off, "print findings, fixes and errors as JSON")
+	root.PersistentFlags().Bool("no-color", off, "print no color, even at a terminal")
 }
 
 func addCommands(root *cobra.Command) {
 	root.AddGroup(&cobra.Group{ID: checks, Title: "Checks:"}, &cobra.Group{ID: commands, Title: "Commands:"})
-	root.AddCommand(portableCommand(), shebangCommand(), versionCommand())
+	root.AddCommand(orderCommand(), portableCommand(), shebangCommand(), versionCommand())
 	addCompletion(root)
 	root.SetHelpCommand(helpCommand())
 	root.InitDefaultHelpCmd()

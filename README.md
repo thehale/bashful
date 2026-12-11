@@ -21,6 +21,14 @@ Simple tools for better bash
 Name the files to check.
 `bashful help <check>` prints its flags, examples and exit codes.
 
+### order
+
+Finds functions defined out of call graph order. Auto`--fix`able.
+
+```bash
+bashful order script.sh
+```
+
 ### portable
 
 Finds spellings that do not run on macOS or in Git Bash.

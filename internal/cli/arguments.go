@@ -13,6 +13,10 @@ func noArguments(message string) cobra.PositionalArgs {
 	return arguments(0, message)
 }
 
+func oneArgument(message string) cobra.PositionalArgs {
+	return arguments(1, message)
+}
+
 func arguments(count int, message string) cobra.PositionalArgs {
 	return func(cmd *cobra.Command, args []string) error {
 		if len(args) == count {

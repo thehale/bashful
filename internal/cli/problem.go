@@ -44,6 +44,15 @@ func unreadable(file string) *problem {
 	return &problem{Code: "UNREADABLE", ExitCode: exitPrecondition, Message: "cannot read " + file, File: file}
 }
 
+func unparsable(file string, err error) *problem {
+	return &problem{Code: "UNPARSABLE", ExitCode: exitPrecondition, Message: "cannot parse " + err.Error(), File: file}
+}
+
+func refused(file string, outcome string, err error) *problem {
+	message := fmt.Sprintf("%s: not %s, %v", file, outcome, err)
+	return &problem{Code: "REFUSED", ExitCode: exitPrecondition, Message: message, File: file}
+}
+
 func unwritten(file string, outcome string, err error) *problem {
 	message := fmt.Sprintf("%s: not %s, %v", file, outcome, reason(err))
 	return &problem{Code: "NOT_WRITTEN", ExitCode: exitFailed, Message: message, File: file}

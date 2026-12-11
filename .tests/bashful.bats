@@ -20,6 +20,7 @@ setup() {
 	[ "$status" -eq 0 ]
 	[ "$stderr" = '' ]
 	[[ "$output" == *"Usage: bashful <check> [<flag>...] [<path>...]"* ]]
+	[[ "$output" == *"  order     Find functions defined out of the order"* ]]
 	[[ "$output" == *"  portable  Find spellings"* ]]
 	[[ "$output" == *"  shebang   Find files whose shebang"* ]]
 }
@@ -54,11 +55,11 @@ setup() {
 	run --separate-stderr bashful spelling
 
 	[ "$status" -eq 2 ]
-	[ "$stderr" = "$(printf "bashful: no check named 'spelling'; the checks are portable shebang\nRun 'bashful --help' for usage.")" ]
+	[ "$stderr" = "$(printf "bashful: no check named 'spelling'; the checks are order portable shebang\nRun 'bashful --help' for usage.")" ]
 }
 
 @test "exits 2 when help is given two checks" {
-	run --separate-stderr bashful help shebang version
+	run --separate-stderr bashful help order shebang
 
 	[ "$status" -eq 2 ]
 	[[ "$stderr" == "bashful: help takes one check"* ]]
@@ -113,10 +114,10 @@ setup() {
 }
 
 @test "help --json describes a check" {
-	run --separate-stderr bashful help shebang --json
+	run --separate-stderr bashful help order --json
 
 	[ "$status" -eq 0 ]
-	[[ "$output" == *'"name": "bashful shebang"'* ]]
+	[[ "$output" == *'"name": "bashful order"'* ]]
 	[[ "$output" == *'"code": 5'* ]]
 }
 

@@ -19,8 +19,8 @@ group "Bash" <<'BASH'
 	check "Lint" "filelike bash | xargs shellcheck --external-sources"
 	check "Format" "filelike bash | xargs shfmt --diff" \
 	         --fix "filelike bash | xargs shfmt --write"
-	check "Order" "filelike bash | bashorder check" \
-	        --fix "filelike bash | bashorder check --fix"
+	check "Order" "filelike bash | bashful order" \
+	        --fix "filelike bash | bashful order --fix"
 	check "Portability" "filelike bash bats | bashful portable"
 	check "Test" "bin/check/bats"
 BASH
